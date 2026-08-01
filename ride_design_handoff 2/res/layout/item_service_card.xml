@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 서비스 카드 1개 (ViewPager2 item). 배경 그라데이션은 서비스에 맞게 코드에서 교체:
+     Delivery = @drawable/bg_card_delivery, Ride = @drawable/bg_card_ride -->
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginHorizontal="6dp"
+    app:cardCornerRadius="@dimen/radius_card"
+    app:cardElevation="0dp">
+
+    <FrameLayout
+        android:id="@+id/cardBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_card_ride"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/cardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/on_card_primary"
+                tools:text="Ride" />
+
+            <TextView
+                android:id="@+id/cardSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:textSize="12.5sp"
+                android:textColor="@color/on_card_ride_sub"
+                tools:text="원하는 곳으로 편하게 이동해보세요!" />
+        </LinearLayout>
+
+        <!-- 모션그래픽: Lottie 권장 (MOTION_GUIDE.md 참조).
+             각 서비스 애니메이션 json 을 코드에서 지정. -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/cardMotion"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_gravity="bottom"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            tools:lottie_rawRes="@raw/motion_ride" />
+    </FrameLayout>
+</androidx.cardview.widget.CardView>

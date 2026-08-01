@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ride 메인홈: 헤더 + 라지 타이틀 + (지도 + 상단 검색 + 컨트롤 + 하단 시트) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface_white">
+
+    <!-- ===== 헤더 (공통) ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="13dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="6dp"
+            android:src="@drawable/ic_location_pin"
+            app:tint="@color/accent_blue"
+            android:contentDescription="위치" />
+
+        <TextView
+            android:id="@+id/headerText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="14sp"
+            android:textColor="@color/text_primary"
+            tools:text="민경님, 현재 위치는 서버 1이에요" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSettings"
+            style="@style/Button.IconCircle"
+            android:layout_marginStart="8dp"
+            app:icon="@drawable/ic_settings"
+            android:contentDescription="설정" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHome"
+            style="@style/Button.IconCircle"
+            android:layout_marginStart="8dp"
+            app:icon="@drawable/ic_home"
+            android:contentDescription="홈" />
+    </LinearLayout>
+
+    <!-- ===== 라지 타이틀 ===== -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp"
+        android:text="어디서 타서\n어디로 갈까요?"
+        style="@style/Text.Title" />
+
+    <!-- ===== 지도 + 오버레이 + 하단 시트 ===== -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- 실제 지도 SDK Fragment/View 를 여기에 -->
+        <FrameLayout
+            android:id="@+id/mapContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/map_land" />
+
+        <!-- 상단 정류장 검색/선택 드롭다운 트리거 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/searchBar"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_margin="12dp"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="15dp">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@drawable/ic_search" app:tint="@color/text_secondary"
+                    android:contentDescription="검색" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="9dp"
+                    android:text="정류장 검색 또는 선택" android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@drawable/ic_chevron_down" app:tint="@color/text_secondary"
+                    android:contentDescription="펼치기" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 지도 컨트롤 (우하단 세로 스택). 하단 시트 top 에 맞춰 translationY 를
+             BottomSheetCallback 에서 갱신하면 시트와 함께 움직인다. -->
+        <LinearLayout
+            android:id="@+id/mapControls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="210dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRobotCenter"
+                style="@style/Button.MapControl"
+                android:layout_marginBottom="9dp"
+                app:icon="@drawable/ic_robot"
+                app:iconTint="@color/robot_purple"
+                android:contentDescription="로봇 위치 중앙으로" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRecenter"
+                style="@style/Button.MapControl"
+                app:icon="@drawable/ic_my_location"
+                app:iconTint="@color/accent_blue"
+                android:contentDescription="지도 중앙정렬" />
+        </LinearLayout>
+
+        <!-- ===== 하단 시트 ===== -->
+        <LinearLayout
+            android:id="@+id/bottomSheet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_sheet"
+            android:elevation="@dimen/elevation_sheet"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="16dp"
+            app:behavior_hideable="false"
+            app:behavior_peekHeight="@dimen/sheet_peek"
+            app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+            <!-- 그래버 -->
+            <View
+                android:layout_width="@dimen/grabber_width"
+                android:layout_height="@dimen/grabber_height"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_grabber" />
+
+            <!-- 출발 / 스왑 / 도착 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- 출발 슬롯 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/Container.Field"
+                    android:gravity="center_vertical">
+                    <View android:layout_width="10dp" android:layout_height="10dp"
+                        android:layout_marginEnd="9dp" android:background="@drawable/dot_green" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="출발" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/originText" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="선택"
+                            android:textSize="15sp" android:textColor="@color/text_muted"
+                            android:maxLines="1" android:ellipsize="end"/>
+                    </LinearLayout>
+                    <ImageButton android:id="@+id/originClear" android:layout_width="22dp"
+                        android:layout_height="22dp" android:background="@drawable/bg_clear_circle"
+                        android:src="@drawable/ic_close" app:tint="@color/surface_white"
+                        android:visibility="gone" android:contentDescription="출발 초기화"/>
+                </LinearLayout>
+
+                <!-- 스왑 -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSwap"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:insetTop="0dp" android:insetBottom="0dp"
+                    app:cornerRadius="20dp"
+                    app:backgroundTint="@color/surface_field"
+                    app:icon="@drawable/ic_swap"
+                    app:iconTint="@color/accent_blue"
+                    app:iconPadding="0dp"
+                    android:contentDescription="출발 도착 바꾸기" />
+
+                <!-- 도착 슬롯 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/Container.Field"
+                    android:gravity="center_vertical">
+                    <View android:layout_width="10dp" android:layout_height="10dp"
+                        android:layout_marginEnd="9dp" android:background="@drawable/dot_blue" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="도착" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/destText" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="선택"
+                            android:textSize="15sp" android:textColor="@color/text_muted"
+                            android:maxLines="1" android:ellipsize="end"/>
+                    </LinearLayout>
+                    <ImageButton android:id="@+id/destClear" android:layout_width="22dp"
+                        android:layout_height="22dp" android:background="@drawable/bg_clear_circle"
+                        android:src="@drawable/ic_close" app:tint="@color/surface_white"
+                        android:visibility="gone" android:contentDescription="도착 초기화"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 거리 정보 (서버 제공값. 둘 다 선택 시 노출) -->
+            <TextView
+                android:id="@+id/distanceInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:padding="8dp"
+                android:background="@drawable/bg_field"
+                android:textSize="13sp"
+                android:textColor="@color/text_primary"
+                android:visibility="gone"
+                tools:text="약 1.2 km" />
+
+            <!-- 뒤로 + 배차하기 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="14dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="10dp"
+                    android:insetTop="0dp" android:insetBottom="0dp"
+                    app:cornerRadius="26dp"
+                    app:backgroundTint="@color/surface_field"
+                    app:icon="@drawable/ic_chevron_left"
+                    app:iconTint="@color/accent_blue"
+                    app:iconPadding="0dp"
+                    android:contentDescription="뒤로가기" />
+
+                <!-- 비활성 상태: 코드에서 enabled=false, backgroundTint=surface_field, textColor=text_muted -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDispatch"
+                    style="@style/Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="배차하기"
+                    android:enabled="false" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

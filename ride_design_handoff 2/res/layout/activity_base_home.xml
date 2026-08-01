@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 기본 메인홈: 헤더 + 라지 타이틀 + 서비스 카드 스와이프(ViewPager2) + 실시간 위치 확인 버튼 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface_white">
+
+    <!-- ===== 헤더 (공통) ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="13dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="6dp"
+            android:src="@drawable/ic_location_pin"
+            app:tint="@color/accent_blue"
+            android:contentDescription="위치" />
+
+        <!-- 로그인 사용자명 상시 표시. 서버명은 코드에서 SpannableString 으로 accent_blue 강조 -->
+        <TextView
+            android:id="@+id/headerText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="14sp"
+            android:textColor="@color/text_primary"
+            tools:text="민경님, 현재 위치는 서버 1이에요"
+            xmlns:tools="http://schemas.android.com/tools" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSettings"
+            style="@style/Button.IconCircle"
+            android:layout_marginStart="8dp"
+            app:icon="@drawable/ic_settings"
+            android:contentDescription="설정" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHome"
+            style="@style/Button.IconCircle"
+            android:layout_marginStart="8dp"
+            app:icon="@drawable/ic_home"
+            android:contentDescription="홈" />
+    </LinearLayout>
+
+    <!-- ===== 라지 타이틀 ===== -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingTop="8dp"
+        android:text="원하는 로봇 서비스를\n선택하세요"
+        style="@style/Text.Title" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingTop="6dp"
+        android:paddingBottom="16dp"
+        android:text="권한을 보유한 서비스만 보여요"
+        style="@style/Text.Caption" />
+
+    <!-- ===== 서비스 카드 스와이프 =====
+         adapter 는 사내 코드. 카드 폭 82%, 다음 카드 peek 는
+         ViewPager2 에 마진/오프셋(MarginPageTransformer + setPadding+clipToPadding=false)으로 처리. -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/servicePager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp" />
+
+    <!-- ===== 하단: 실시간 위치 확인 ===== -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLiveLocation"
+        style="@style/Button.Outline"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/cta_height"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp"
+        android:text="실시간 위치 확인"
+        app:icon="@drawable/ic_map"
+        app:iconGravity="textStart"
+        app:iconTint="@color/accent_blue" />
+</LinearLayout>
