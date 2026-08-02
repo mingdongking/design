@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.11.0/tabler-icons.min.css"><style>body{margin:0;background:#EDEFF3;padding:16px;display:flex;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif}</style><script>function sendPrompt(t){console.log("sendPrompt:",t);}</script></head><body>
+<style>
+.sv-root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;width:100%}
+.glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.9);box-shadow:0 6px 18px rgba(20,30,50,0.12), inset 0 1px 0 rgba(255,255,255,0.85)}
+.sv-ic{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#33333A;cursor:pointer;user-select:none}
+.sv-row{display:flex;align-items:center;gap:12px;padding:16px 15px;cursor:pointer}
+</style>
+<div class="sv-root" style="max-width:380px;margin:0 auto">
+  <div style="background:#D9DBE1;border-radius:26px;padding:8px">
+  <div style="background:linear-gradient(180deg,#FFFFFF 0%,#F4F7FB 100%);border-radius:20px;overflow:hidden;min-height:560px;position:relative;padding-bottom:76px">
+    <div style="display:flex;align-items:center;gap:8px;padding:11px 12px">
+      <div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px">
+        <span style="font-size:17px;line-height:1">📍</span>
+        <span style="font-size:14px;font-weight:500;color:#1C1C1E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">민경님, 현재 위치는 <span style="color:#007AFF;font-weight:600">서버 1</span>이에요</span>
+      </div>
+      <div class="sv-ic glass" aria-label="설정"><i class="ti ti-settings" style="font-size:20px"></i></div>
+      <div class="sv-ic glass" aria-label="홈"><i class="ti ti-home" style="font-size:20px"></i></div>
+    </div>
+    <div style="padding:8px 16px 14px"><div style="font-size:22px;font-weight:700;letter-spacing:-.4px;color:#1C1C1E">서버(라인)를 선택해주세요</div></div>
+    <div style="padding:0 16px">
+      <div style="display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border-radius:13px;background:#F2F2F7;margin-bottom:10px">
+        <i class="ti ti-search" style="font-size:17px;color:#8A8A8E"></i>
+        <input id="sv-linesearch" placeholder="라인 검색" style="flex:1;border:none;background:none;font-size:15px;color:#1C1C1E;outline:none"/>
+      </div>
+      <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;overflow:hidden">
+        <div id="sv-rows" style="max-height:230px;overflow:auto"></div>
+      </div>
+    </div>
+    <div style="padding:22px 16px 0">
+      <div style="font-size:14px;font-weight:600;color:#1C1C1E;margin-bottom:8px">MQTT Host</div>
+      <input id="sv-host" placeholder="예: 192.168.0.10:1883" style="width:100%;height:52px;border-radius:14px;border:1.5px solid #D5DAE3;background:#fff;padding:0 15px;font-size:15px;color:#1C1C1E;outline:none;box-sizing:border-box"/>
+      <div id="sv-save" role="button" tabindex="0" style="margin-top:14px;height:54px;border-radius:16px;background:#007AFF;color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;transition:transform .12s ease,background .2s ease">저장</div>
+    </div>
+    <div id="sv-back" class="sv-ic" role="button" tabindex="0" aria-label="뒤로가기" style="position:absolute;left:14px;bottom:16px;background:#F2F2F7;color:#007AFF;cursor:pointer" onclick="sendPrompt('이전 화면으로')"><i class="ti ti-chevron-left" style="font-size:22px"></i></div>
+  </div>
+  </div>
+</div>
+<script>
+(function(){
+  var SERVERS=[{k:'s1',n:'서버 1',online:true},{k:'s2',n:'서버 2',online:true},{k:'s3',n:'서버 3',online:false},{k:'s4',n:'서버 4',online:true},{k:'s5',n:'서버 5',online:true},{k:'s6',n:'서버 6',online:false}];
+  var sel='s1';var rowsEl=document.getElementById('sv-rows');
+  function render(){var q=(document.getElementById('sv-linesearch').value||'').trim();var arr=SERVERS.filter(function(s){return !q||s.n.indexOf(q)>=0;});rowsEl.innerHTML='';arr.forEach(function(s,idx){var on=sel===s.k;var row=document.createElement('div');row.className='sv-row';row.style.borderBottom=idx<arr.length-1?'0.5px solid #EDEDF0':'none';row.style.background=on?'#EAF2FF':'#fff';row.innerHTML='<span style="width:8px;height:8px;border-radius:50%;flex:none;background:'+(s.online?'#34C759':'#C4CAD2')+'"></span><span style="flex:1;font-size:16px;font-weight:'+(on?'700':'500')+';color:'+(on?'#007AFF':'#1C1C1E')+'">'+s.n+'</span>'+(on?'<i class="ti ti-circle-check" style="font-size:22px;color:#007AFF"></i>':'<i class="ti ti-chevron-right" style="font-size:18px;color:#C4CAD2"></i>');row.addEventListener('click',function(){sel=s.k;render();});rowsEl.appendChild(row);});if(!arr.length){var em=document.createElement('div');em.style.cssText='padding:18px;text-align:center;color:#9A9AA0;font-size:14px';em.textContent='검색 결과가 없어요';rowsEl.appendChild(em);}}
+  document.getElementById('sv-linesearch').addEventListener('input',render);render();
+  var save=document.getElementById('sv-save');save.addEventListener('click',function(){save.textContent='저장됨 ✓';save.style.background='#248A3D';setTimeout(function(){save.textContent='저장';save.style.background='#007AFF';},1100);});
+})();
+</script>
+</body></html>

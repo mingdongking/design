@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.11.0/tabler-icons.min.css"><style>body{margin:0;background:#EDEFF3;padding:16px;display:flex;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif}</style><script>function sendPrompt(t){console.log("sendPrompt:",t);}</script></head><body>
+<style>
+.bm-root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif}
+.glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.9);box-shadow:0 6px 18px rgba(20,30,50,0.12), inset 0 1px 0 rgba(255,255,255,0.85)}
+.bm-ic{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#33333A;user-select:none;cursor:pointer}
+.bm-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 6px}
+.bm-cards::-webkit-scrollbar{display:none}
+.bm-card{flex:0 0 82%;scroll-snap-align:start;border-radius:22px;padding:16px;min-height:298px;position:relative;cursor:pointer;overflow:hidden;transition:transform .15s ease}
+.bm-card:active{transform:scale(.985)}
+.bm-dot{width:6px;height:6px;border-radius:50%;background:#CDD3DD;transition:all .25s ease}
+.bm-dot.on{width:18px;background:#007AFF}
+.mg-patrol{animation:mg-patrol 4s ease-in-out infinite}
+@keyframes mg-patrol{0%,100%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
+.mg-bob{animation:mg-bob 2.6s ease-in-out infinite}
+@keyframes mg-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.mg-wheel{transform-box:fill-box;transform-origin:center;animation:mg-spin 1.15s linear infinite}
+@keyframes mg-spin{to{transform:rotate(360deg)}}
+.mg-sway{transform-box:fill-box;transform-origin:bottom center;animation:mg-sway 3s ease-in-out infinite}
+@keyframes mg-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.mg-road{stroke-dasharray:11 13;animation:mg-road .7s linear infinite}
+@keyframes mg-road{to{stroke-dashoffset:-24}}
+.mg-blink{animation:mg-blink 1.3s ease-in-out infinite}
+@keyframes mg-blink{0%,100%{opacity:.2}50%{opacity:1}}
+.mg-glow{animation:mg-glow 1.9s ease-in-out infinite}
+@keyframes mg-glow{0%,100%{opacity:.45}50%{opacity:1}}
+.mg-suck{animation:mg-suck 1.6s ease-in infinite}
+@keyframes mg-suck{0%{opacity:0;transform:translateY(3px)}25%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+</style>
+<div class="bm-root" style="max-width:380px;margin:0 auto;width:100%">
+  <div style="background:#D9DBE1;border-radius:26px;padding:8px">
+  <div style="background:linear-gradient(180deg,#FFFFFF 0%,#F4F7FB 100%);border-radius:20px;overflow:hidden;padding-bottom:16px">
+    <div style="display:flex;align-items:center;gap:8px;padding:11px 12px">
+      <div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px">
+        <span style="font-size:17px;line-height:1">📍</span>
+        <span style="font-size:14px;font-weight:500;color:#1C1C1E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">민경님, 현재 위치는 <span style="color:#007AFF;font-weight:600">서버 1</span>이에요</span>
+      </div>
+      <div class="bm-ic glass" aria-label="설정"><i class="ti ti-settings" style="font-size:20px"></i></div>
+      <div class="bm-ic glass" aria-label="홈"><i class="ti ti-home" style="font-size:20px"></i></div>
+    </div>
+    <div style="padding:8px 16px 16px">
+      <div style="font-size:22px;font-weight:700;letter-spacing:-.4px;color:#1C1C1E">원하는 로봇 서비스를<br>선택하세요</div>
+      <div style="font-size:14px;color:#6B7280;margin-top:6px">권한을 보유한 서비스만 보여요</div>
+    </div>
+    <div class="bm-cards" id="bmCards">
+      <div class="bm-card" style="background:linear-gradient(155deg,#6E6BE6 0%,#5250CE 55%,#4643B4 100%)" onclick="sendPrompt('Delivery-Tool 서비스 열기')">
+        <div style="font-size:18px;font-weight:700;color:#fff">Delivery-Tool</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.92);margin-top:4px">원하는 장소로 tool을 배송시켜보세요!</div>
+        <svg viewBox="0 0 240 210" width="100%" height="198" style="display:block;margin-top:8px">
+          <line class="mg-road" x1="18" y1="197" x2="222" y2="197" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round"/>
+          <g class="mg-patrol">
+            <path d="M40 150 L24 143 L24 159 Z" fill="rgba(255,255,255,.22)" class="mg-glow"/>
+            <circle cx="42" cy="151" r="3.2" fill="#fff" class="mg-glow"/>
+            <g class="mg-sway">
+              <line x1="130" y1="114" x2="166" y2="86" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="166" cy="86" r="4" fill="#fff"/>
+              <line x1="166" y1="86" x2="200" y2="102" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M194 98 L212 100 L216 120 L184 118 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+              <circle class="mg-suck" cx="191" cy="134" r="2" fill="#fff"/>
+              <circle class="mg-suck" cx="200" cy="136" r="2" fill="#fff" style="animation-delay:.55s"/>
+              <circle class="mg-suck" cx="208" cy="133" r="2" fill="#fff" style="animation-delay:1.05s"/>
+            </g>
+            <rect x="90" y="110" width="44" height="40" rx="5" fill="none" stroke="#fff" stroke-width="5"/>
+            <line x1="100" y1="122" x2="126" y2="122" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="100" y1="132" x2="126" y2="132" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="100" y1="142" x2="126" y2="142" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M42 104 L80 104 L80 150 L194 150 L194 176 L42 176 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="50" y="114" width="22" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="61" cy="122" r="2.4" fill="#fff" class="mg-blink"/>
+            <circle cx="62" cy="188" r="11" fill="none" stroke="#fff" stroke-width="5"/>
+            <g class="mg-wheel"><line x1="54" y1="188" x2="70" y2="188" stroke="#fff" stroke-width="2.2"/><line x1="62" y1="180" x2="62" y2="196" stroke="#fff" stroke-width="2.2"/><circle cx="62" cy="188" r="2.2" fill="#fff"/></g>
+            <circle cx="118" cy="188" r="11" fill="none" stroke="#fff" stroke-width="5"/>
+            <g class="mg-wheel"><line x1="110" y1="188" x2="126" y2="188" stroke="#fff" stroke-width="2.2"/><line x1="118" y1="180" x2="118" y2="196" stroke="#fff" stroke-width="2.2"/><circle cx="118" cy="188" r="2.2" fill="#fff"/></g>
+            <circle cx="174" cy="188" r="11" fill="none" stroke="#fff" stroke-width="5"/>
+            <g class="mg-wheel"><line x1="166" y1="188" x2="182" y2="188" stroke="#fff" stroke-width="2.2"/><line x1="174" y1="180" x2="174" y2="196" stroke="#fff" stroke-width="2.2"/><circle cx="174" cy="188" r="2.2" fill="#fff"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="bm-card" style="background:linear-gradient(155deg,#2E9BFF 0%,#0E82F5 55%,#0567DC 100%)" onclick="sendPrompt('Ride 서비스 열기')">
+        <div style="font-size:18px;font-weight:700;color:#fff">Ride</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.92);margin-top:4px">원하는 곳으로 편하게 이동해보세요!</div>
+        <svg viewBox="0 0 240 210" width="100%" height="198" style="display:block;margin-top:8px">
+          <line class="mg-road" x1="18" y1="197" x2="222" y2="197" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round"/>
+          <g class="mg-bob">
+            <g stroke="#fff" fill="none" stroke-linecap="round">
+              <rect x="58" y="102" width="14" height="48" rx="3" stroke-width="5"/>
+              <rect x="133" y="102" width="14" height="48" rx="3" stroke-width="5"/>
+              <rect x="202" y="102" width="14" height="48" rx="3" stroke-width="5"/>
+              <line x1="96" y1="128" x2="133" y2="128" stroke-width="5"/><line x1="98" y1="128" x2="98" y2="150" stroke-width="4"/>
+              <line x1="165" y1="128" x2="202" y2="128" stroke-width="5"/><line x1="167" y1="128" x2="167" y2="150" stroke-width="4"/>
+            </g>
+            <g transform="translate(117,128)">
+              <path d="M0 0 L-16 0 L-18 22 L-26 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 -22 L-12 -6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="2" y2="-27" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="0" cy="-40" r="12" fill="none" stroke="#fff" stroke-width="4"/>
+              <line x1="-10" y1="-40" x2="-1" y2="-40" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(186,128)">
+              <path d="M0 0 L-16 0 L-18 22 L-26 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 -22 L-12 -6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="2" y2="-27" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="0" cy="-40" r="12" fill="none" stroke="#fff" stroke-width="4"/>
+              <line x1="-10" y1="-40" x2="-1" y2="-40" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <rect x="52" y="150" width="176" height="26" rx="6" fill="none" stroke="#fff" stroke-width="5"/>
+            <path d="M52 158 L36 151 L36 167 Z" fill="rgba(255,255,255,.22)" class="mg-glow"/>
+            <circle cx="54" cy="159" r="3.2" fill="#fff" class="mg-glow"/>
+            <circle cx="82" cy="188" r="11" fill="none" stroke="#fff" stroke-width="5"/>
+            <g class="mg-wheel"><line x1="74" y1="188" x2="90" y2="188" stroke="#fff" stroke-width="2.2"/><line x1="82" y1="180" x2="82" y2="196" stroke="#fff" stroke-width="2.2"/><circle cx="82" cy="188" r="2.2" fill="#fff"/></g>
+            <circle cx="140" cy="188" r="11" fill="none" stroke="#fff" stroke-width="5"/>
+            <g class="mg-wheel"><line x1="132" y1="188" x2="148" y2="188" stroke="#fff" stroke-width="2.2"/><line x1="140" y1="180" x2="140" y2="196" stroke="#fff" stroke-width="2.2"/><circle cx="140" cy="188" r="2.2" fill="#fff"/></g>
+            <circle cx="198" cy="188" r="11" fill="none" stroke="#fff" stroke-width="5"/>
+            <g class="mg-wheel"><line x1="190" y1="188" x2="206" y2="188" stroke="#fff" stroke-width="2.2"/><line x1="198" y1="180" x2="198" y2="196" stroke="#fff" stroke-width="2.2"/><circle cx="198" cy="188" r="2.2" fill="#fff"/></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:6px;padding:8px 0 2px">
+      <span class="bm-dot on" id="dot0"></span><span class="bm-dot" id="dot1"></span>
+    </div>
+    <div style="padding:10px 16px 0">
+      <div class="glass" role="button" tabindex="0" onclick="sendPrompt('실시간 위치 확인 화면 열기')" style="height:52px;border-radius:16px;color:#1C1C1E;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none">실시간 위치 확인</div>
+    </div>
+  </div>
+  </div>
+</div>
+<script>
+(function(){var c=document.getElementById('bmCards'),d0=document.getElementById('dot0'),d1=document.getElementById('dot1');if(!c)return;c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/(c.scrollWidth-c.clientWidth||1));d0.classList.toggle('on',i===0);d1.classList.toggle('on',i===1);});})();
+</script>
+</body></html>
