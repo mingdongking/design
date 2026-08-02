@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 예시: 바퀴 회전 AnimatedVectorDrawable (Lottie 미사용 시 대안).
+     흰색 라인 바퀴(림 + 십자 스포크)가 무한 회전. 카드 배경 위에 올려 사용. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="48dp"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <!-- 림 (고정) -->
+            <path
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="4"
+                android:fillColor="#00000000"
+                android:pathData="M24,6 a18,18 0 1,0 0.1,0 Z" />
+            <!-- 스포크 그룹 (회전 대상) -->
+            <group android:name="spokes" android:pivotX="24" android:pivotY="24">
+                <path android:strokeColor="#FFFFFF" android:strokeWidth="2.6"
+                    android:pathData="M11,24 L37,24" />
+                <path android:strokeColor="#FFFFFF" android:strokeWidth="2.6"
+                    android:pathData="M24,11 L24,37" />
+                <path android:fillColor="#FFFFFF"
+                    android:pathData="M24,20 a4,4 0 1,0 0.1,0 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="spokes">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="rotation"
+                android:valueFrom="0"
+                android:valueTo="360"
+                android:duration="1150"
+                android:interpolator="@android:interpolator/linear"
+                android:repeatCount="infinite" />
+        </aapt:attr>
+    </target>
+</animated-vector>

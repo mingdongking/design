@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 로봇 서비스 앱 디자인 토큰 - 컬러 -->
+<resources>
+    <!-- Accent / CTA -->
+    <color name="accent_blue">#FF007AFF</color>
+    <color name="accent_blue_dark">#FF0A66C2</color>
+
+    <!-- Origin / Destination -->
+    <color name="origin_green">#FF34C759</color>
+    <color name="origin_green_dark">#FF248A3D</color>
+    <!-- destination = accent_blue -->
+
+    <!-- Danger (취소) -->
+    <color name="danger_red">#FFE5322B</color>
+    <color name="danger_red_bg">#FFFDE7E7</color>
+
+    <!-- Robot / Delivery / Favorite -->
+    <color name="robot_purple">#FF5856D6</color>
+    <color name="favorite_gold">#FFFF9F0A</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FF1C1C1E</color>
+    <color name="text_secondary">#FF8A8A8E</color>
+    <color name="text_muted">#FFB0B0B5</color>
+
+    <!-- Surfaces -->
+    <color name="surface_white">#FFFFFFFF</color>
+    <color name="surface_field">#FFF2F2F7</color>
+    <color name="surface_page">#FFE9ECF1</color>
+    <color name="icon_btn_bg">#FFE9E9EF</color>
+
+    <!-- Divider / Border -->
+    <color name="divider">#FFEDEDF0</color>
+    <color name="border">#FFD5DAE3</color>
+
+    <!-- Map (실 SDK 사용 시 커스텀 스타일 참고값) -->
+    <color name="map_land">#FFE9ECF1</color>
+    <color name="map_block">#FFDEE3EA</color>
+    <color name="map_road_casing">#FFD2D8E1</color>
+    <color name="map_road">#FFFFFFFF</color>
+
+    <!-- Card gradients -->
+    <color name="card_delivery_start">#FF6E6BE6</color>
+    <color name="card_delivery_mid">#FF5250CE</color>
+    <color name="card_delivery_end">#FF4643B4</color>
+    <color name="card_ride_start">#FF2E9BFF</color>
+    <color name="card_ride_mid">#FF0E82F5</color>
+    <color name="card_ride_end">#FF0567DC</color>
+
+    <!-- On-card text -->
+    <color name="on_card_primary">#FFFFFFFF</color>
+    <color name="on_card_delivery_sub">#FFDCDAFB</color>
+    <color name="on_card_ride_sub">#FFD4E9FF</color>
+</resources>
