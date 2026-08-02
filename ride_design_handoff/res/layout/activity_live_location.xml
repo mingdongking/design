@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 실시간 위치 확인: 헤더 + 타이틀 + (커스텀 지도 + 상단 검색 + 서비스 필터 + 내로봇/중앙정렬 + 뒤로가기) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/surface_white">
+
+    <!-- 헤더 (include 권장: 공통 헤더 레이아웃) -->
+    <include layout="@layout/view_app_header" />
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/screen_padding" android:paddingTop="8dp" android:paddingBottom="12dp"
+        android:text="현재 로봇 위치를\n확인해보세요" style="@style/Text.Title" />
+
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:background="@color/map_land">
+
+        <!-- 커스텀 지도 뷰 (노드/로봇/툴카트/내로봇 화살표를 Canvas 로 그림) -->
+        <com.example.robot.map.LiveMapView
+            android:id="@+id/liveMap"
+            android:layout_width="match_parent" android:layout_height="match_parent" />
+
+        <!-- 상단: 정류장 검색 드롭다운 (글래스) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/stationSearch"
+            android:layout_width="match_parent" android:layout_height="46dp"
+            android:layout_margin="12dp" app:cardCornerRadius="14dp" app:cardElevation="2dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="15dp">
+                <ImageView android:layout_width="17dp" android:layout_height="17dp" android:src="@drawable/ic_search" app:tint="@color/text_secondary" android:contentDescription="검색"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="9dp" android:text="원하는 정류장을 선택하여 지도 이동" android:textColor="@color/text_secondary" android:textSize="14sp"/>
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_chevron_down" app:tint="@color/text_secondary" android:contentDescription="펼치기"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 우상단: 서비스 필터 (다중선택 드롭다운 트리거) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnServiceFilter"
+            android:layout_width="wrap_content" android:layout_height="40dp"
+            android:layout_gravity="end" android:layout_marginTop="70dp" android:layout_marginEnd="12dp"
+            android:text="서비스 필터" android:textAllCaps="false"
+            app:icon="@drawable/ic_chevron_down" app:iconGravity="textEnd"
+            app:cornerRadius="20dp" app:backgroundTint="@color/surface_white" android:textColor="@color/text_primary" />
+
+        <!-- 우하단: 내 로봇 + 중앙정렬 -->
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_gravity="bottom|end" android:layout_marginEnd="14dp" android:layout_marginBottom="16dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMyRobot" android:layout_width="wrap_content" android:layout_height="44dp"
+                android:text="내 로봇" android:textAllCaps="false" android:layout_marginEnd="9dp"
+                app:cornerRadius="22dp" app:backgroundTint="@color/surface_white" android:textColor="@color/text_primary" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRecenter" style="@style/Button.MapControl"
+                app:icon="@drawable/ic_my_location" app:iconTint="@color/accent_blue" android:contentDescription="지도 중앙정렬" />
+        </LinearLayout>
+
+        <!-- 좌하단: 뒤로가기 -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack" style="@style/Button.MapControl"
+            android:layout_gravity="bottom|start" android:layout_marginStart="14dp" android:layout_marginBottom="16dp"
+            app:cornerRadius="22dp" app:icon="@drawable/ic_chevron_left" app:iconTint="@color/accent_blue" android:contentDescription="뒤로가기" />
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 서버(라인) 설정: 헤더 + 타이틀 + 라인검색 + 서버 리스트(RecyclerView) + MQTT Host + 저장 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/surface_white">
+
+    <include layout="@layout/view_app_header" />
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/screen_padding" android:paddingTop="8dp" android:paddingBottom="14dp"
+        android:text="서버(라인)를 선택해주세요" style="@style/Text.Title" />
+
+    <!-- 라인 검색 -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+        app:boxCornerRadiusTopStart="13dp" app:boxCornerRadiusTopEnd="13dp"
+        app:boxCornerRadiusBottomStart="13dp" app:boxCornerRadiusBottomEnd="13dp"
+        app:startIconDrawable="@drawable/ic_search" app:hintEnabled="false">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/lineSearch" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="라인 검색" android:textSize="15sp" android:background="@null" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- 서버(라인) 리스트: 5개+ 스크롤. item = 상태점 + 서버명 + 선택체크 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/serverList"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginHorizontal="@dimen/screen_padding" android:layout_marginTop="10dp"
+        android:background="@drawable/bg_field" android:paddingVertical="2dp" />
+
+    <!-- MQTT Host -->
+    <TextView
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding" android:layout_marginTop="18dp"
+        android:text="MQTT Host" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_primary" />
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding" android:layout_marginTop="8dp"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        app:boxCornerRadiusTopStart="14dp" app:boxCornerRadiusTopEnd="14dp"
+        app:boxCornerRadiusBottomStart="14dp" app:boxCornerRadiusBottomEnd="14dp" app:hintEnabled="false">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/mqttHost" android:layout_width="match_parent" android:layout_height="52dp"
+            android:hint="예: 192.168.0.10:1883" android:textSize="15sp" android:inputType="text" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSave" style="@style/Button.Primary"
+        android:layout_width="match_parent" android:layout_height="@dimen/cta_height"
+        android:layout_marginHorizontal="@dimen/screen_padding" android:layout_marginTop="14dp" android:layout_marginBottom="16dp"
+        android:text="저장" />
+</LinearLayout>
